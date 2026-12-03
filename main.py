@@ -1,31 +1,34 @@
-"""Late Again: Funniest One-Line Excuse — make.fun entry (Python 3.13, stdlib only).
+"""Late Again: Funniest One-Line Excuse — make.fun entry, ROUND 2 REBUILD
+(Python 3.13, stdlib only).
 
 Writes one fixed line to /output/entry.txt. Deterministic: every run
 writes the same bytes. No network, no input, no randomness.
 
-DRAFT line replaced by the review winner (5 of 7 reviewers in; Hermes and
-Codex blocked on OpenRouter 429 free-tier limits — recorded in handoff):
-My kettle filed a noise complaint against the fridge, so I've spent the morning in binding mediation with my own kitchen.
+ROUND 2 LINE (113 chars, no trailing newline):
+The car park charged me for yesterday, so I spent the morning disputing 40p with a machine that kept thanking me.
 
-Winner-template shape (playbook rule 4): two clauses + reversal in the
-second + a concrete object. Setup: the kettle files a noise complaint
-AGAINST THE FRIDGE — an appliance feud, joke complete in the first clause.
-Reversal: the morning is spent in binding mediation with my own kitchen —
-the complainer is now the mediator. Concrete objects: the kettle, the
-fridge, the kitchen, binding mediation. 121 chars, inside the 159-char gate.
-
-Review consensus (see handoff): C5 won with Groq and Deepseek, placed 2nd
-with Copilot, tied 2nd with Superbot; only Gemini ranked it 4th (too
-surreal). C3 won with Copilot and Superbot but Gemini scored its premise
-3/10 — direct collision with the strongest field entry (fingerprint
-scanner / visitor-badge loop) — and Groq ranked it last. C2 won with
-Gemini alone but Deepseek ranked it last (28/50) and Superbot 5.0 — the
-"locksmith let himself out" clause needs decoding. Deepseek's tweak
-("against the fridge" + "binding mediation" + cut "instead of coming to
-work") fixes C5's two weak spots: abstract "my own appliances" and the
-filler tail. Field autopsy (2026-12-02, 146 entries): strongest visible
-field line is the fingerprint-scanner one; C5's lane (appliance dispute)
-does not borrow its "my own security won't admit me" structure.
+Why this line (diagnosis-driven rebuild, see r2 handoff):
+- Round 1 (kettle files a noise complaint against the fridge) ranked 368/1859,
+  score 586411 — OUTSIDE the top-80 finalist zone. Diagnosis: criterion 3
+  failed (straight face 3/10, "too cartoonish" — a boss would never believe it)
+  and criterion 4 failed (personified-appliance lane is crowded in the field).
+- Round 2 rebuilds on the opposite virtues: deadpan petty realism (a 40p
+  parking-machine dispute is exactly the kind of thing a person would
+  deadpan to a boss), a fresh premise (payment-machine dispute, not the car),
+  and a tight 113-char line whose laugh is entirely in the words ("a machine
+  that kept thanking me").
+- Reviews: 6 of 7 models returned (Gemini blocked on free-tier 429, retry
+  ~6.5h — recorded, did not block the build). C6 won 3 first-place votes
+  (Hermes, Deepseek, Superbot) and the highest aggregate (221/300); the
+  "kept thanking me" tweak was proposed independently by Deepseek and
+  Superbot. A 3-model tie-break vs the door-holding line went 2-1 for this
+  line. Head-to-head vs the strongest visible field entry (fingerprint
+  scanner): 2 reviewers say this line wins narrowly, 2 say narrow loss,
+  2 say loses — competitive with the top of the field, and a large
+  improvement over round 1 on the exact axes round 1 failed.
+- Playbook shape: two clauses + reversal in the second (dispute a 40p charge
+  -> the machine keeps thanking you) + concrete objects (car park, 40p,
+  machine). No alarm/traffic/dog/elevator/car/biometrics lane.
 
 Written with no trailing newline: the gate counts every character, and the
 judge reads exactly the bytes in the file.
@@ -33,10 +36,10 @@ judge reads exactly the bytes in the file.
 
 import os
 
-# The kettle files a noise complaint against the fridge — an appliance
-# feud, not a device-rejection lane. "Binding mediation" is the deadpan
-# legalese turn; "my own kitchen" replaces the abstract "my own appliances".
-LINE = "My kettle filed a noise complaint against the fridge, so I've spent the morning in binding mediation with my own kitchen."
+# Petty bureaucratic realism: the machine charges you for yesterday and
+# thanks you while you argue. "kept thanking me" (not "kept saying thank
+# you") is the colder, tighter button — agreed by Deepseek + Superbot.
+LINE = "The car park charged me for yesterday, so I spent the morning disputing 40p with a machine that kept thanking me."
 
 assert 1 <= len(LINE) <= 159
 
