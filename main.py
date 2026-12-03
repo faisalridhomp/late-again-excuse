@@ -43,11 +43,18 @@ LINE = "The car park charged me for yesterday, so I spent the morning disputing 
 
 assert 1 <= len(LINE) <= 159
 
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR")
+if not OUTPUT_DIR:
+    raise SystemExit("MAKEFUN_OUTPUT_DIR is not set — refusing to write entry.txt to a default location")
 
 
 def main():
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
+    try:
+        os.makedirs(OUTPUT_DIR, exist_ok=True)
+    except OSError as exc:
+        raise SystemExit(f"cannot create output dir {OUTPUT_DIR!r}: {exc}") from exc
+    if not os.access(OUTPUT_DIR, os.W_OK):
+        raise SystemExit(f"output dir {OUTPUT_DIR!r} is not writable")
     path = os.path.join(OUTPUT_DIR, "entry.txt")
     with open(path, "w", encoding="utf-8", newline="") as f:
         f.write(LINE)
@@ -55,6 +62,8 @@ def main():
     with open(path, "rb") as f:
         data = f.read()
     assert data == LINE.encode("utf-8"), "entry.txt bytes differ from LINE"
+    assert len(data) == len(LINE), "entry.txt byte length changed"
+    assert not data.endswith((b"\n", b"\r", b" ", b"\t")), "entry.txt has trailing newline/whitespace"
     assert 1 <= len(data) <= 159, "gate: entry must be 1-159 chars"
 
 
