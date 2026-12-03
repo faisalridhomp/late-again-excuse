@@ -1,34 +1,39 @@
-"""Late Again: Funniest One-Line Excuse — make.fun entry, ROUND 2 REBUILD
+"""Late Again: Funniest One-Line Excuse — make.fun entry, ROUND 3 (FINAL) REBUILD
 (Python 3.13, stdlib only).
 
 Writes one fixed line to /output/entry.txt. Deterministic: every run
 writes the same bytes. No network, no input, no randomness.
 
-ROUND 2 LINE (113 chars, no trailing newline):
-The car park charged me for yesterday, so I spent the morning disputing 40p with a machine that kept thanking me.
+ROUND 3 LINE (110 chars, no trailing newline):
+My shoelace snapped, so I tied it to the other one, and I've been walking to work in small circles ever since.
 
-Why this line (diagnosis-driven rebuild, see r2 handoff):
-- Round 1 (kettle files a noise complaint against the fridge) ranked 368/1859,
-  score 586411 — OUTSIDE the top-80 finalist zone. Diagnosis: criterion 3
-  failed (straight face 3/10, "too cartoonish" — a boss would never believe it)
-  and criterion 4 failed (personified-appliance lane is crowded in the field).
-- Round 2 rebuilds on the opposite virtues: deadpan petty realism (a 40p
-  parking-machine dispute is exactly the kind of thing a person would
-  deadpan to a boss), a fresh premise (payment-machine dispute, not the car),
-  and a tight 113-char line whose laugh is entirely in the words ("a machine
-  that kept thanking me").
-- Reviews: 6 of 7 models returned (Gemini blocked on free-tier 429, retry
-  ~6.5h — recorded, did not block the build). C6 won 3 first-place votes
-  (Hermes, Deepseek, Superbot) and the highest aggregate (221/300); the
-  "kept thanking me" tweak was proposed independently by Deepseek and
-  Superbot. A 3-model tie-break vs the door-holding line went 2-1 for this
-  line. Head-to-head vs the strongest visible field entry (fingerprint
-  scanner): 2 reviewers say this line wins narrowly, 2 say narrow loss,
-  2 say loses — competitive with the top of the field, and a large
-  improvement over round 1 on the exact axes round 1 failed.
-- Playbook shape: two clauses + reversal in the second (dispute a 40p charge
-  -> the machine keeps thanking you) + concrete objects (car park, 40p,
-  machine). No alarm/traffic/dog/elevator/car/biometrics lane.
+Why this line (diagnosis-driven rebuild, see r3 handoff):
+- Round 2 (car park charged me for yesterday, disputing 40p with a machine
+  that kept thanking me) ranked 192/3069, score 631592 — OUTSIDE the top-80
+  finalist zone. Diagnosis: the closing image is a polite machine, not a
+  physical image; the laugh is subtle politeness (personified-object humour,
+  the same move that sank round 1's kettle); "car park / 40p" is UK-coded;
+  reviewers split 2-2-2 on whether it beat the fingerprint-scanner bar, all
+  on the payoff. The field is extremely dense (neighbours within ~1,200
+  points), so round 3 needs a bigger swing on the closing image, not polish.
+- Round 3 rebuilds on the opposite virtues: a hard PHYSICAL closing image
+  ("walking to work in small circles") in the fingerprint entry's own
+  register ("escorting myself to my own desk"), a genuinely fresh premise
+  (shoelace — no visible field entry uses it, not an avoided lane), and a
+  deadpan tall tale a boss would actually hear. Deepseek's tweak ("to work")
+  converts the observation into an explicit lateness excuse (criterion 1)
+  and is the only reviewer-verified beat of the fingerprint bar this round.
+- Reviews (3 of 7 returned; Gemini 503 + CLI timeout, Superbot daily limit,
+  Hermes + Codex OpenRouter free daily 429 — all recorded, none blocked the
+  build): C5 wins 2 of 3 first-place votes (Deepseek 39/50, 41 tweaked;
+  Copilot 34/50) vs C1's 1 (Groq 39/50). Aggregate: C1 109, C5 107
+  (109 with the tweak). Head-to-head vs the fingerprint-scanner entry:
+  Deepseek says C5+tweak beats it narrowly on freshness, tightness and the
+  physical closing image; Groq and Copilot say none of the five beats it,
+  with C5 the best image of the five.
+- Playbook shape: two clauses + reversal in the second (tie your shoes
+  together -> walk in circles to work) + concrete object (shoelace). No
+  alarm/traffic/dog/elevator/car/biometrics/payment-machine lane.
 
 Written with no trailing newline: the gate counts every character, and the
 judge reads exactly the bytes in the file.
@@ -36,10 +41,11 @@ judge reads exactly the bytes in the file.
 
 import os
 
-# Petty bureaucratic realism: the machine charges you for yesterday and
-# thanks you while you argue. "kept thanking me" (not "kept saying thank
-# you") is the colder, tighter button — agreed by Deepseek + Superbot.
-LINE = "The car park charged me for yesterday, so I spent the morning disputing 40p with a machine that kept thanking me."
+# Physical closing image in the fingerprint entry's register: you don't
+# describe being late, you are SEEN walking to work in small circles.
+# "to work" (Deepseek's tweak) makes the lateness explicit — criterion 1 —
+# without bolting anything on.
+LINE = "My shoelace snapped, so I tied it to the other one, and I've been walking to work in small circles ever since."
 
 assert 1 <= len(LINE) <= 159
 
